@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <% const pageTitle = "Check crypto prices in real time"; %>
+  <%- include("../partials/head", { title: pageTitle }) %>
+  <body>
+    <%- include("../partials/header") %>
+    <main class="container">
+      <h1>Live Crypto Prices</h1>
+      <form class="search" action="/price" method="get">
+        <input name="coin" placeholder="e.g., btc, eth, sol" required>
+        <input name="currency" placeholder="e.g., usd, ngn, eur" required>
+        <button>Check Price</button>
+      </form>
+
+      <h3>Popular</h3>
+      <div class="quick">
+        <a href="/price?coin=btc&currency=usd">BTC / USD</a>
+        <a href="/price?coin=eth&currency=usd">ETH / USD</a>
+        <a href="/price?coin=sol&currency=usd">SOL / USD</a>
+        <a href="/price?coin=btc&currency=ngn">BTC / NGN</a>
+      </div>
+    </main>
+    <%- include("../partials/footer") %>
+  </body>
+</html>

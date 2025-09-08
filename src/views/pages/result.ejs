@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <%- include("../partials/head") %>
+  <body>
+    <%- include("../partials/header") %>
+    <main class="container">
+      <% if (error) { %>
+        <div class="card error"><%= error %></div>
+        <p><a href="/">← Back</a></p>
+      <% } else if (data) { %>
+        <div class="card">
+          <h2><%= data.coinId %> / <%= data.currency %></h2>
+          <p><strong>Price:</strong> <%= data.price %> <%= data.currency %></p>
+          <p><strong>24h Change:</strong>
+            <% if (data.change24h === null || data.change24h === undefined) { %>
+              N/A
+            <% } else { %>
+              <%= data.change24h.toFixed(2) %>%
+            <% } %>
+          </p>
+          <p><strong>Market Cap:</strong>
+            <% if (!data.marketCap) { %> N/A <% } else { %> <%= data.marketCap %> <%= data.currency %> <% } %>
+          </p>
+          <p><strong>Source:</strong> <%= data.source %></p>
+          <p class="muted">Updated: <%= new Date(data.updatedAt).toLocaleString() %></p>
+        </div>
+        <p><a href="/">← Check another</a></p>
+      <% } else { %>
+        <div class="card">No data.</div>
+        <p><a href="/">← Back</a></p>
+      <% } %>
+    </main>
+    <%- include("../partials/footer") %>
+  </body>
+</html>
